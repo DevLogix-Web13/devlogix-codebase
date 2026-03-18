@@ -11,7 +11,7 @@ export default function About() {
         <div className="w-40 h-40 bg-slate-800 rounded-2xl border-2 border-green-500/30 mb-4 overflow-hidden rotate-3 hover:rotate-0 transition-transform duration-500">
             <div className="w-full h-full flex items-center justify-center text-slate-500 italic text-xs">
                  <img 
-                    src="/profile.png" 
+                    src="/Mel.png" 
                     alt="Romel Montiagodo" 
                     className="w-full h-full object-cover"/>
               </div>

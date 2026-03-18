@@ -1,74 +1,112 @@
 export default function Contact() {
   return (
-    <section id="contact" className="py-24 px-6 scroll-mt-20">
-      <div className="max-w-5xl mx-auto">
+    <section id="contact" className="py-32 px-6 bg-slate-950/50">
+      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
         
-        {/* Section Header */}
-        <div className="flex items-center gap-4 mb-16">
-          <h2 className="text-slate-500 text-[10px] uppercase tracking-[0.4em] font-black whitespace-nowrap">
-            Get In Touch
-          </h2>
-          <div className="h-[1px] flex-1 bg-gradient-to-r from-white/10 to-transparent" />
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-16">
-          
-          {/* Left Side: Text & Socials */}
-          <div className="space-y-8">
-            <h3 className="text-4xl font-bold text-white leading-tight">
-              Let's build something <span className="text-green-500 text-shadow-glow">extraordinary</span> together.
-            </h3>
-            <p className="text-slate-400 leading-relaxed">
-              I'm currently looking for new opportunities as a Junior Full-Stack Developer. 
-              Whether you have a question or just want to say hi, I’ll try my best to get back to you!
-            </p>
-
-            <div className="space-y-4">
-              <div className="flex items-center gap-4 group">
-                <div className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center border border-white/5 group-hover:border-green-500 transition-colors">
-                   <span className="text-green-500 text-sm">@</span>
-                </div>
-                <span className="text-slate-300 font-medium">romelmontiagodo68@gmail.com</span>
-              </div>
-              
-              <div className="flex gap-4 pt-4">
-                <a href="https://github.com/DevLogix-Web13" target="_blank" className="px-4 py-2 bg-white/5 border border-white/10 rounded-md text-slate-300 text-sm hover:text-green-400 hover:border-green-500/50 transition-all">GitHub</a>
-                <a href="#" className="px-4 py-2 bg-white/5 border border-white/10 rounded-md text-slate-300 text-sm hover:text-green-400 hover:border-green-500/50 transition-all">LinkedIn</a>
-                <a href="#" className="px-4 py-2 bg-white/5 border border-white/10 rounded-md text-slate-300 text-sm hover:text-green-400 hover:border-green-500/50 transition-all">Facebook</a>
-                <a href="#" className="px-4 py-2 bg-white/5 border border-white/10 rounded-md text-slate-300 text-sm hover:text-green-400 hover:border-green-500/50 transition-all">Tiktok</a>
-                <a href="#" className="px-4 py-2 bg-white/5 border border-white/10 rounded-md text-slate-300 text-sm hover:text-green-400 hover:border-green-500/50 transition-all">Instagram</a>
-              </div>
+        {/* --- LEFT SIDE: THE MESSAGE --- */}
+        <div className="space-y-10 z-10 text-center lg:text-left">
+          {/* DevLogix Logo - Matching your professional branding */}
+          <div className="flex justify-center lg:justify-start">
+            <div className="w-24 h-24 bg-white rounded-3xl p-4 shadow-2xl shadow-green-500/10 flex items-center justify-center border border-white/10 group-hover:scale-105 transition-transform duration-300">
+              <img 
+                src="/logos/devlogix.png" // Make sure this path is correct
+                alt="DevLogix" 
+                className="w-full h-full object-contain" 
+              />
             </div>
           </div>
 
-          {/* Right Side: Simple Contact Form */}
-          <form className="space-y-4">
-            <div className="grid grid-cols-2 gap-4">
+          <div className="space-y-4">
+            <span className="text-green-500 font-mono text-sm tracking-tighter border border-green-500/30 px-3 py-1 rounded-full bg-green-500/5">
+              Available for new opportunities
+            </span>
+            <h2 className="text-5xl md:text-7xl font-black text-white tracking-tight">
+              Let's build <span className="text-slate-500">something</span>
+            </h2>
+          </div>
+
+          <p className="text-lg text-slate-400 max-w-lg leading-relaxed mx-auto lg:mx-0">
+            Thank you for taking the time to explore my "Professional Evolution." I'm passionate about bridging backend logic with intuitive UI, and I'd love to discuss how I can bring my <span className="text-white">Full-Stack</span> expertise to your team.
+          </p>
+          
+          <div className="pt-4 flex flex-col items-center lg:items-start gap-3">
+             <p className="text-xs text-slate-600 font-mono">Based in: [Your Location]</p>
+             <p className="text-xs text-slate-600 font-mono">Typical Response Time: <span className="text-green-600">&lt; 24 Hours</span></p>
+          </div>
+        </div>
+
+        {/* --- RIGHT SIDE: THE LIVE FORM --- */}
+        <div className="bg-slate-900 border border-white/5 p-10 rounded-3xl shadow-2xl shadow-slate-950/20">
+          
+          {/* Replace this URL with your unique Formspree Endpoint */}
+          <form 
+            action="https://formspree.io/f/YOUR_UNIQUE_ID" 
+            method="POST" 
+            className="space-y-8"
+          >
+            <h3 className="text-2xl font-bold text-white mb-6">Send Me a Message</h3>
+
+            <div className="grid grid-cols-2 gap-6">
+              <div className="space-y-2 relative group">
+                <label className="absolute left-4 -top-3 px-2 bg-slate-900 text-xs font-bold text-slate-600 group-focus-within:text-green-500 transition-colors uppercase tracking-widest">
+                  First Name
+                </label>
+                <input 
+                  name="firstName" // Essential for Formspree
+                  type="text" 
+                  required 
+                  className="w-full bg-slate-900/50 border border-white/10 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-green-500 transition-colors placeholder:text-slate-700"
+                  placeholder="John"
+                />
+              </div>
+              <div className="space-y-2 relative group">
+                <label className="absolute left-4 -top-3 px-2 bg-slate-900 text-xs font-bold text-slate-600 group-focus-within:text-green-500 transition-colors uppercase tracking-widest">
+                  Last Name
+                </label>
+                <input 
+                  name="lastName" // Essential for Formspree
+                  type="text" 
+                  className="w-full bg-slate-900/50 border border-white/10 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-green-500 transition-colors placeholder:text-slate-700"
+                  placeholder="Doe"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-2 relative group">
+              <label className="absolute left-4 -top-3 px-2 bg-slate-900 text-xs font-bold text-slate-600 group-focus-within:text-green-500 transition-colors uppercase tracking-widest">
+                Email Address
+              </label>
               <input 
-                type="text" 
-                placeholder="Name" 
-                className="bg-white/5 border border-white/10 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-green-500 transition-colors"
-              />
-              <input 
+                name="email" // Essential for Formspree
                 type="email" 
-                placeholder="Email" 
-                className="bg-white/5 border border-white/10 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-green-500 transition-colors"
+                required 
+                className="w-full bg-slate-900/50 border border-white/10 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-green-500 transition-colors placeholder:text-slate-700"
+                placeholder="john@example.com"
               />
             </div>
-            <textarea 
-              placeholder="Message" 
-              rows={5}
-              className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-green-500 transition-colors"
-            />
+
+            <div className="space-y-2 relative group">
+              <label className="absolute left-4 -top-3 px-2 bg-slate-900 text-xs font-bold text-slate-600 group-focus-within:text-green-500 transition-colors uppercase tracking-widest">
+                Message
+              </label>
+              <textarea 
+                name="message" // Essential for Formspree
+                required 
+                rows={5}
+                className="w-full bg-slate-900/50 border border-white/10 rounded-xl px-4 py-4 text-white focus:outline-none focus:border-green-500 transition-colors placeholder:text-slate-700"
+                placeholder="Hi Romel, let's discuss your experience with..."
+              ></textarea>
+            </div>
+
             <button 
-              type="submit"
-              className="w-full bg-green-600 hover:bg-green-500 text-slate-900 font-bold py-3 rounded-lg transition-all transform active:scale-95"
+              type="submit" 
+              className="w-full bg-green-600 hover:bg-green-500 text-slate-950 font-bold py-5 rounded-xl transition-all transform hover:-translate-y-1 shadow-lg shadow-green-500/20 text-lg uppercase tracking-wider"
             >
-              Send Message
+              Send Secure Message
             </button>
           </form>
-
         </div>
+
       </div>
     </section>
   );
