@@ -40,7 +40,7 @@ export default function Contact() {
           
           {/* Replace this URL with your unique Formspree Endpoint */}
           <form 
-            action="https://formspree.io/f/YOUR_UNIQUE_ID" 
+            action="https://formspree.io/f/meervjbg" 
             method="POST" 
             className="space-y-8"
           >
