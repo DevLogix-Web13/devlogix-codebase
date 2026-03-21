@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Devlogix | Doctor Sign Up</title>
+    <style>
+        body { font-family: Arial; background: #2c3e50; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .signup-card { background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); width: 350px; }
+        input, select { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="signup-card">
+        <h2 style="text-align: center; color: #2c3e50;">Doctor Registration</h2>
+        <form action="/signup" method="POST">
+            <input type="text" name="username" placeholder="Choose Username" required>
+            <input type="password" name="password" placeholder="Create Password" required>
+            
+            <label style="font-size: 14px; color: #7f8c8d;">Practitioner Type:</label>
+            <select name="role">
+                <option value="Stay">Stay-in Doctor (Full Time)</option>
+                <option value="Roving">Roving Doctor (Consultant)</option>
+            </select>
+            
+            <button type="submit">Create Account</button>
+        </form>
+        <p style="text-align: center; font-size: 13px;">
+            Already have an account? <a href="/">Login here</a>
+        </p>
+    </div>
+</body>
+</html>

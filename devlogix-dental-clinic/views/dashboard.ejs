@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Devlogix | Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; display: flex; background: #f8f9fa; }
+        
+        /* Sidebar Navigation */
+        .sidebar { width: 250px; height: 100vh; background: #2c3e50; color: white; padding: 25px; box-sizing: border-box; position: fixed; }
+        .sidebar h2 { color: #3498db; margin-bottom: 30px; font-size: 1.5rem; }
+        .sidebar hr { border: 0; border-top: 1px solid #34495e; margin: 20px 0; }
+        .sidebar a { color: #bdc3c7; text-decoration: none; display: block; padding: 12px 0; transition: 0.3s; }
+        .sidebar a:hover { color: white; transform: translateX(5px); }
+        .active-link { color: white !important; font-weight: bold; }
+
+        /* Main Content Area */
+        .main-content { flex-grow: 1; margin-left: 250px; padding: 40px; min-height: 100vh; }
+        
+        /* Doctor Tag Styling */
+        .doctor-tag { 
+            padding: 4px 10px; 
+            border-radius: 4px; 
+            font-size: 11px; 
+            text-transform: uppercase; 
+            font-weight: bold; 
+            margin-left: 5px;
+            color: white;
+        }
+
+        /* Dashboard Overview Cards */
+        .card-container { display: flex; gap: 20px; margin-bottom: 30px; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); flex: 1; border-top: 4px solid #3498db; }
+        .card h3 { margin: 0; color: #7f8c8d; font-size: 0.9rem; text-transform: uppercase; }
+        .card p { font-size: 2rem; margin: 10px 0 0; font-weight: bold; }
+
+        /* Search Bar */
+        .search-container { background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; display: flex; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        .search-input { padding: 10px; width: 300px; border: 1px solid #ddd; border-radius: 4px; outline: none; }
+        .btn-search { padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer; margin-left: 10px; }
+        .btn-search:hover { background: #2980b9; }
+
+        /* Patient Table */
+        .table-container { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        table { width: 100%; border-collapse: collapse; }
+        thead { background: #2c3e50; color: white; }
+        th { padding: 15px; text-align: left; font-size: 0.9rem; }
+        td { padding: 15px; border-bottom: 1px solid #eee; font-size: 0.95rem; vertical-align: middle; }
+        tr:hover { background-color: #fcfcfc; }
+
+        /* Action Buttons */
+        .btn-edit { background: #f39c12; color: white; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-size: 13px; margin-right: 5px; }
+        .btn-delete { background: #e74c3c; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Devlogix Dental</h2>
+        <p style="font-size: 14px;">Welcome, <strong><%= user.username %></strong> 
+            <span class="doctor-tag" style="background: <%= user.role === 'Roving' ? '#f39c12' : '#e74c3c' %>;">
+                <%= user.role %>
+            </span>
+        </p>
+        <hr>
+        <a href="/dashboard" class="active-link">Dashboard</a>
+        <a href="/add-patient">+ Add New Patient</a>
+        <a href="/appointments">Appointments</a>
+        <hr>
+        <a href="/" style="color: #e74c3c;">Logout</a>
+    </div>
+
+    <div class="main-content">
+        <h1>Clinic Overview</h1>
+        
+        <div class="card-container">
+            <div class="card">
+                <h3>Today's Appointments</h3>
+                <p style="color: #3498db;">0</p>
+            </div>
+            <div class="card" style="border-top-color: #27ae60;">
+                <h3>Total Patients</h3>
+                <p style="color: #27ae60;"><%= count %></p>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <form action="/dashboard" method="GET" style="display: flex; width: 100%;">
+                <input type="text" name="search" class="search-input" placeholder="Search by name...">
+                <button type="submit" class="btn-search">Search</button>
+                <a href="/dashboard" style="margin-left: 15px; align-self: center; color: #95a5a6; text-decoration: none; font-size: 14px;">Clear Results</a>
+            </form>
+        </div>
+
+        <h3>Patient Registry</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 80px; text-align: center;">ID</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Registration</th>
+                        <th>Medical Notes</th>
+                        <th style="text-align: center;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (patientList && patientList.length > 0) { %>
+                        <% patientList.forEach(patient => { %>
+                            <tr>
+                                <td style="text-align: center; font-weight: bold; color: #7f8c8d;"><%= patient.id %></td>
+                                <td style="font-weight: 500;"><%= patient.full_name %></td>
+                                <td><%= patient.phone %></td>
+                                <td style="color: #95a5a6; font-size: 0.85rem;"><%= patient.last_visit %></td>
+                                <td style="font-style: italic; color: #7f8c8d; max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                    <%= patient.notes ? patient.notes : 'No records' %>
+                                </td>
+                                <td style="text-align: center;">
+                                    <a href="/edit-patient/<%= patient.id %>" class="btn-edit">Edit</a>
+                                    <form action="/delete-patient/<%= patient.id %>" method="POST" style="display:inline;" onsubmit="return confirm('Delete this patient record?');">
+                                        <button type="submit" class="btn-delete">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="6" style="padding: 40px; text-align: center; color: #bdc3c7;">
+                                <p>No patients found. <a href="/add-patient" style="color: #3498db;">Click here to register your first patient.</a></p>
+                            </td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>
