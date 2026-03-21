@@ -1,173 +1,105 @@
-import { useState, useEffect } from 'react';
+import { motion } from "framer-motion";
+import { ExternalLink, Github, Code2, Database, Terminal } from "lucide-react";
 
-// 1. HELPER COMPONENT (Internal Slideshow Logic)
-const ProjectImage = ({ images, title }: { images: string[], title: string }) => {
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    if (images.length <= 1) return;
-    const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % images.length);
-    }, 4000);
-    return () => clearInterval(timer);
-  }, [images.length]);
-
-  return (
-    <div className="relative h-64 overflow-hidden bg-slate-800 cursor-pointer group">
-      {images.map((img, i) => (
-        <img
-          key={img}
-          src={img}
-          alt={`${title} screenshot ${i}`}
-          className={`w-full h-auto absolute top-0 left-0 transition-all duration-[3000ms] ease-in-out 
-            ${i === index ? "opacity-100 scale-100" : "opacity-0 scale-110"}
-            group-hover:-translate-y-[calc(100%-16rem)]`}
-        />
-      ))}
-      
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-20">
-        {images.map((_, i) => (
-          <div 
-            key={i} 
-            className={`w-1 h-1 rounded-full transition-all ${i === index ? "bg-green-500 w-3" : "bg-white/30"}`} 
-          />
-        ))}
-      </div>
-    </div>
-  );
-};
-
-// 2. MAIN COMPONENT
-export default function Proj() {
-  const [filter, setFilter] = useState('All');
-
-// Add my actual project link here
+export default function Projects() {
   const projects = [
     {
-      title: "Dental Clinic Management System",
-      category: "Web Dev",
-      desc: "A full-stack management system with real-time analytics. Designed for high-performance operations.",
-      tech: ["React", "Node.js", "SQL"],
-      images: ["/5.1.png", "/5.2.png", "/5.3.png", "/5.4.png", "/5.5.png"],
-      github: "https://github.com/DevLogix-Web13" 
+      title: "DevLogix Core System",
+      category: "Full-Stack / Node.js",
+      description: "A scalable internal management system featuring automated workflows and real-time data tracking.",
+      tech: ["Node.js", "React", "SQL", "Tailwind"],
+      github: "https://github.com/DevLogix-Web13",
+      live: "#",
+      icon: <Code2 className="text-green-500 w-6 h-6" />
     },
     {
-      title: "eCommerce Platform",
-      category: "Web Dev",
-      desc: "A modern e-commerce solution with seamless integration and intuitive user experience.",
-      tech: ["React", "Node.js", "MongoDB"],
-      images: ["/6.1.png", "/6.2.png", "/6.3.png", "/6.4.png", "/6.5.png"],
-      github: "https://github.com/DevLogix-Web13"
+      title: "Python Automation Suite",
+      category: "Backend / Python",
+      description: "A collection of scripts designed to automate repetitive data entry tasks and streamline digital strategy reports.",
+      tech: ["Python", "Pandas", "Automation", "SQL"],
+      github: "https://github.com/DevLogix-Web13",
+      live: "#",
+      icon: <Terminal className="text-green-500 w-6 h-6" />
     },
     {
-      title: "Brand Identity Design",
-      category: "Design",
-      desc: "Comprehensive brand identity development including logo design and visual guidelines.",
-      tech: ["Figma", "Adobe Illustrator"],
-      images: ["/7.1.png", "/7.2.png", "/7.3.png", "/7.4.png", "/7.5.png"],
-      github: "https://github.com/DevLogix-Web13"
-    },
-    {
-      title: "Social Media Marketing Campaign",
-      category: "Marketing",
-      desc: "Strategic social media campaigns to increase brand awareness and engagement.",
-      tech: ["Instagram", "Facebook", "Twitter"],
-      images: ["/8.1.png", "/8.2.png", "/8.3.png", "/8.4.png", "/8.5.png"],
-      github: "https://github.com/DevLogix-Web13"
-    },
-    {
-      title: "Content Management System",
-      category: "Web Dev",
-      desc: "A flexible CMS for managing and publishing digital content with an intuitive interface.",
-      tech: ["React", "Node.js", "PostgreSQL"],
-      images: ["/9.1.png", "/9.2.png", "/9.3.png", "/9.4.png", "/9.5.png"],
-      github: "https://github.com/DevLogix-Web13"
-    },
-    {
-      title: "Data Visualization Dashboard",
-      category: "Web Dev",
-      desc: "Interactive dashboards for visualizing complex data sets with real-time updates.",
-      tech: ["React", "D3.js", "Python"],
-      images: ["/10.1.png", "/10.2.png", "/10.3.png", "/10.4.png", "/10.5.png"],
-      github: "https://github.com/DevLogix-Web13"
+      title: "Portfolio Evolution",
+      category: "Frontend / UI/UX",
+      description: "The very site you are looking at. Built with high-performance animations and a mobile-first approach.",
+      tech: ["React", "TypeScript", "Framer Motion", "Vite"],
+      github: "https://github.com/DevLogix-Web13",
+      live: "https://devlogix-codebase.vercel.app",
+      icon: <Database className="text-green-500 w-6 h-6" />
     }
-
   ];
 
-  const categories = ['All', 'Web Dev', 'Marketing', 'Design'];
-
-  const filteredProjects = filter === 'All' 
-    ? projects 
-    : projects.filter(p => p.category === filter);
-
   return (
-    <section id="projects" className="py-20 px-6">
-      <div className="max-w-6xl mx-auto">
-        
-        <h2 className="text-slate-500 text-[10px] uppercase tracking-[0.4em] mb-8 font-black text-center">
-          Portfolio Gallery
-        </h2>
-
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setFilter(cat)}
-              className={`px-6 py-2 rounded-full text-[10px] uppercase tracking-widest font-black transition-all duration-300 border ${
-                filter === cat 
-                ? "bg-green-500 text-slate-900 border-green-500 shadow-[0_0_15px_rgba(34,197,94,0.4)]" 
-                : "text-slate-400 border-white/10 bg-white/5 hover:border-green-500/50"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+    <section id="projects" className="py-32 px-6 bg-slate-950">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-col items-center mb-20 text-center">
+          <motion.span 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            className="text-green-500 font-mono text-xs tracking-widest uppercase mb-4"
+          >
+            Selected Works
+          </motion.span>
+          <motion.h2 
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            className="text-4xl md:text-5xl font-black text-white"
+          >
+            Featured <span className="text-slate-500">Projects</span>
+          </motion.h2>
         </div>
-        
+
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project, index) => (
-            <div key={index} className="group bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl overflow-hidden hover:border-green-500/30 transition-all duration-500">
-              
-              <ProjectImage images={project.images} title={project.title} />
+          {projects.map((project, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1, duration: 0.5 }}
+              whileHover={{ y: -10 }}
+              className="bg-slate-900/40 border border-white/5 p-8 rounded-3xl relative overflow-hidden group hover:border-green-500/30 transition-all duration-300"
+            >
+              {/* Animated Glow Background */}
+              <div className="absolute -right-10 -top-10 w-32 h-32 bg-green-500/5 blur-3xl group-hover:bg-green-500/15 transition-all duration-500" />
 
-              <div className="p-6 space-y-4">
-                <div className="flex flex-col gap-2">
-                  <div className="flex justify-between items-start">
-                    <h3 className="text-xl font-bold text-white tracking-tight">{project.title}</h3>
-                    {/* Category moved here visually in the CSS below */}
-                  </div>
-                  
-                  <span className="text-[9px] text-green-500 font-bold uppercase tracking-[0.2em]">
-                    {project.category}
-                  </span>
-
-                  {/* GitHub Link */}
-                  <a 
-                    href={project.github} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="text-[10px] text-slate-500 hover:text-white flex items-center gap-2 transition-colors w-fit group/link"
-                  >
-                    <span className="font-black uppercase tracking-widest">View on GitHub</span>
-                    <svg className="w-3 h-3 group-hover/link:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
+              <div className="flex justify-between items-start mb-8">
+                <div className="p-4 bg-green-500/10 rounded-2xl border border-green-500/20">
+                  {project.icon}
+                </div>
+                <div className="flex gap-4">
+                  <a href={project.github} target="_blank" className="text-slate-500 hover:text-white transition-colors bg-white/5 p-2 rounded-lg">
+                    <Github size={18} />
+                  </a>
+                  <a href={project.live} target="_blank" className="text-slate-500 hover:text-white transition-colors bg-white/5 p-2 rounded-lg">
+                    <ExternalLink size={18} />
                   </a>
                 </div>
-                
-                <p className="text-slate-400 text-xs leading-relaxed line-clamp-2">
-                  {project.desc}
-                </p>
-
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {project.tech.map(t => (
-                    <span key={t} className="text-[9px] font-bold text-slate-300 bg-white/10 px-2 py-1 rounded">
-                      {t}
-                    </span>
-                  ))}
-                </div>
               </div>
-            </div>
+
+              <div className="space-y-3">
+                <span className="text-[10px] font-bold text-green-500 uppercase tracking-widest bg-green-500/5 px-2 py-1 rounded">
+                  {project.category}
+                </span>
+                <h3 className="text-xl font-bold text-white group-hover:text-green-400 transition-colors">
+                  {project.title}
+                </h3>
+                <p className="text-sm text-slate-400 leading-relaxed">
+                  {project.description}
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-2 mt-8">
+                {project.tech.map((tag, i) => (
+                  <span key={i} className="text-[9px] bg-slate-950 text-slate-400 px-3 py-1 rounded-md border border-white/5 font-mono">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
           ))}
         </div>
       </div>

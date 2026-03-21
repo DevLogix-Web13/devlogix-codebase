@@ -30,7 +30,7 @@ export default function Contact() {
           </p>
           
           <div className="pt-4 flex flex-col items-center lg:items-start gap-3">
-             <p className="text-xs text-slate-600 font-mono">Based in: [Your Location]</p>
+             <p className="text-xs text-slate-600 font-mono">Based in: [Antipolo City, Philippines]</p>
              <p className="text-xs text-slate-600 font-mono">Typical Response Time: <span className="text-green-600">&lt; 24 Hours</span></p>
           </div>
         </div>

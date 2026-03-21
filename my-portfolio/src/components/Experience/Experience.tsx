@@ -1,18 +1,28 @@
+import { useState } from 'react';
+import { motion } from "framer-motion";
+
 export default function Experience() {
+  // State to track which description is expanded
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+
+  const toggleExpand = (id: string) => {
+    setExpandedId(expandedId === id ? null : id);
+  };
+
   const categories = [
     {
       tier: "Tier 1",
       title: "Business Process Outsourcing Journey",
       companies: [
         {
-          logo: "/logos/CNX.png", 
+          logo: "/logos/CNX.jpg", 
           name: "Concentrix",
           position: "Email/Chat Sale Support Representative",
           duration: "Sep 9, 2024 - May 30, 2025",
           desc: "Provided timely and professional support to customers via email and live chat, assisting with product inquiries, order placement, and payment questions. Guided customers through the purchasing process, promoted relevant products, and resolved issues to ensure a seamless shopping experience."
         },
         {
-          logo: "/logos/IBX.jpeg", 
+          logo: "/logos/IBX.webp", 
           name: "Ibex Global Solution",
           position: "Email/Chat Support Representative",
           duration: "Jul 6, 2020 - Dec 30, 2022",
@@ -39,7 +49,7 @@ export default function Experience() {
       title: "Ops & Leadership Evolution",
       companies: [
         {
-          logo: "/logos/IBX.jpeg", 
+          logo: "/logos/IBX.webp", 
           name: "Ibex Global Solution",
           position: "Subject Matter Expert",
           duration: "Jan 2, 2023 - Jul 19, 2024",
@@ -70,13 +80,18 @@ export default function Experience() {
   ];
 
   return (
-    <section id="experience" className="py-24 px-6 scroll-mt-20">
+    <section id="experience" className="py-24 px-6 scroll-mt-20 bg-slate-950">
       <div className="max-w-7xl mx-auto">
         
         {/* Section Header */}
-        <h2 className="text-slate-500 text-[10px] uppercase tracking-[0.4em] mb-20 font-black text-center">
+        <motion.h2 
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="text-slate-500 text-[10px] uppercase tracking-[0.4em] mb-20 font-black text-center"
+        >
           Professional Evolution
-        </h2>
+        </motion.h2>
 
         {/* The Grid Container */}
         <div className="grid md:grid-cols-3 gap-16 relative items-start">
@@ -86,7 +101,14 @@ export default function Experience() {
           <div className="hidden md:block absolute top-20 left-[66%] w-[1px] h-40 bg-gradient-to-b from-white/10 to-transparent" />
 
           {categories.map((cat, index) => (
-            <div key={index} className="space-y-12 group flex flex-col items-center">
+            <motion.div 
+              key={index} 
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: index * 0.2 }}
+              className="space-y-12 group flex flex-col items-center"
+            >
               
               {/* Tier Header */}
               <div className="text-center h-20 flex flex-col justify-end">
@@ -109,7 +131,7 @@ export default function Experience() {
                         <div className="w-full h-full rounded-full bg-green-500 scale-0 group-hover/item:scale-50 transition-transform duration-300" />
                       </div>
 
-                      {/* --- IMPROVED LOGO CIRCLE --- */}
+                      {/* Logo Circle */}
                       <div className="w-20 h-20 rounded-full bg-white border border-white/10 overflow-hidden flex items-center justify-center p-3 group-hover/item:border-green-500/50 transition-all shadow-xl relative">
                         <img 
                           src={company.logo} 
@@ -134,14 +156,28 @@ export default function Experience() {
                       </div>
                     </div>
 
-                    <p className="text-[11px] text-slate-500 leading-relaxed mt-4 px-4">
-                      {company.desc}
-                    </p>
+                    {/* Read More Toggle Logic */}
+                    <div className="mt-4 px-4">
+                      <p className={`text-[11px] text-slate-500 leading-relaxed transition-all duration-300 ${
+                        expandedId === `${index}-${i}` ? "" : "line-clamp-2"
+                      }`}>
+                        {company.desc}
+                      </p>
+                      
+                      {company.desc.length > 100 && (
+                        <button 
+                          onClick={() => toggleExpand(`${index}-${i}`)}
+                          className="text-[10px] font-bold text-green-500 mt-2 uppercase tracking-wider hover:text-white transition-colors"
+                        >
+                          {expandedId === `${index}-${i}` ? "Show Less" : "Read More"}
+                        </button>
+                      )}
+                    </div>
                   </div>
                 ))}
               </div>
 
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
